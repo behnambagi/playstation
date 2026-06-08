@@ -38,52 +38,54 @@ export const LoginForm: React.FC = () => {
         if (redirect?.current) router.push(redirect.current)
         else router.push('/account')
       } catch (_) {
-        setError('There was an error with the credentials provided. Please try again.')
+        setError('ایمیل یا رمز عبور اشتباه است. لطفاً دوباره تلاش کنید.')
       }
     },
     [login, router],
   )
 
   return (
-    <form className="" onSubmit={handleSubmit(onSubmit)}>
+    <form className="text-right" onSubmit={handleSubmit(onSubmit)}>
       <Message className="classes.message" error={error} />
       <div className="flex flex-col gap-8">
         <FormItem>
-          <Label htmlFor="email">Email</Label>
+          <Label className="w-full block" htmlFor="email">ایمیل</Label>
           <Input
             id="email"
             type="email"
-            {...register('email', { required: 'Email is required.' })}
+            placeholder="example@email.com"
+            {...register('email', { required: 'ایمیل الزامی است.' })}
           />
           {errors.email && <FormError message={errors.email.message} />}
         </FormItem>
 
         <FormItem>
-          <Label htmlFor="password">Password</Label>
+          <Label className="w-full block" htmlFor="password">رمز عبور</Label>
           <Input
             id="password"
             type="password"
-            {...register('password', { required: 'Please provide a password.' })}
+            placeholder="********"
+            {...register('password', { required: 'رمز عبور الزامی است.' })}
           />
           {errors.password && <FormError message={errors.password.message} />}
         </FormItem>
 
         <div className="text-primary/70 mb-6 prose prose-a:hover:text-primary dark:prose-invert">
           <p>
-            Forgot your password?{' '}
-            <Link href={`/forgot-password${allParams}`}>Click here to reset it</Link>
+            رمز عبور خود را فراموش کرده‌اید؟{' '}
+            <Link href={`/forgot-password${allParams}`}>برای بازیابی کلیک کنید</Link>
           </p>
         </div>
       </div>
 
-      <div className="flex gap-4 justify-between">
+      <div className="flex flex-row-reverse gap-4 justify-between">
+        <Button className="grow" disabled={isLoading} size="lg" type="submit" variant="default">
+          {isLoading ? 'در حال پردازش...' : 'ورود'}
+        </Button>
         <Button asChild variant="outline" size="lg">
           <Link href={`/create-account${allParams}`} className="grow max-w-[50%]">
-            Create an account
+            ایجاد حساب کاربری
           </Link>
-        </Button>
-        <Button className="grow" disabled={isLoading} size="lg" type="submit" variant="default">
-          {isLoading ? 'Processing' : 'Continue'}
         </Button>
       </div>
     </form>

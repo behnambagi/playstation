@@ -16,18 +16,17 @@ export default async function Login() {
   const { user } = await payload.auth({ headers })
 
   if (user) {
-    redirect(`/account?warning=${encodeURIComponent('You are already logged in.')}`)
+    redirect(`/account?warning=${encodeURIComponent('شما قبلاً وارد شده‌اید.')}`)
   }
 
   return (
     <div className="container">
-      <div className="max-w-xl mx-auto my-12">
+      <div className="max-w-xl mx-auto my-12 text-right">
         <RenderParams />
 
-        <h1 className="mb-4 text-[1.8rem]">Log in</h1>
-        <p className="mb-8">
-          {`This is where your customers will login to manage their account, review their order history, and more. To manage all users, `}
-          <Link href="/admin/collections/users">login to the admin dashboard</Link>.
+        <h1 className="mb-4 text-[1.8rem]">ورود به حساب</h1>
+        <p className="mb-8 text-neutral-600">
+          در این بخش می‌توانید وارد حساب کاربری خود شوید تا تاریخچه سفارشات، آدرس‌ها و اطلاعات کاربری خود را مدیریت کنید.
         </p>
         <LoginForm />
       </div>
@@ -36,10 +35,10 @@ export default async function Login() {
 }
 
 export const metadata: Metadata = {
-  description: 'Login or create an account to get started.',
+  description: 'برای شروع، وارد حساب کاربری خود شوید یا یک حساب جدید بسازید.',
   openGraph: {
-    title: 'Login',
+    title: 'ورود',
     url: '/login',
   },
-  title: 'Login',
+  title: 'ورود',
 }

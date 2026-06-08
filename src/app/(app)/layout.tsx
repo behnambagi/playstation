@@ -9,8 +9,14 @@ import { Providers } from '@/providers'
 import { InitTheme } from '@/providers/Theme/InitTheme'
 import { GeistSans } from 'geist/font/sans'
 import { GeistMono } from 'geist/font/mono'
+import { Vazirmatn } from 'next/font/google'
 import React from 'react'
 import './globals.css'
+
+const vazir = Vazirmatn({
+  subsets: ['arabic', 'latin'],
+  variable: '--font-vazir',
+})
 
 /* const { SITE_NAME, TWITTER_CREATOR, TWITTER_SITE } = process.env
 const baseUrl = process.env.NEXT_PUBLIC_VERCEL_URL
@@ -42,8 +48,9 @@ const twitterSite = TWITTER_SITE ? ensureStartsWith(TWITTER_SITE, 'https://') : 
 export default async function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
-      className={[GeistSans.variable, GeistMono.variable].filter(Boolean).join(' ')}
-      lang="en"
+      className={[GeistSans.variable, GeistMono.variable, vazir.variable].filter(Boolean).join(' ')}
+      lang="fa"
+      dir="rtl"
       suppressHydrationWarning
     >
       <head>

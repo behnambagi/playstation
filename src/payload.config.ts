@@ -1,4 +1,5 @@
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { fa } from '@payloadcms/translations/languages/fa'
 import {
   BoldFeature,
   EXPERIMENTAL_TableFeature,
@@ -81,6 +82,10 @@ export default buildConfig({
   //email: nodemailerAdapter(),
   endpoints: [],
   globals: [Header, Footer],
+  i18n: {
+    supportedLanguages: { fa },
+    fallbackLanguage: 'fa',
+  },
   plugins,
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

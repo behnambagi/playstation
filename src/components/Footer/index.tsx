@@ -51,13 +51,13 @@ export async function Footer() {
         <div className="container mx-auto flex w-full flex-col items-center gap-1 md:flex-row md:gap-0">
           <p>
             &copy; {copyrightDate} {copyrightName}
-            {copyrightName.length && !copyrightName.endsWith('.') ? '.' : ''} All rights reserved.
+            {copyrightName.length && !copyrightName.endsWith('.') ? '.' : ''} تمامی حقوق محفوظ است.
           </p>
           <hr className="mx-4 hidden h-4 w-px border-l border-neutral-400 md:inline-block" />
-          <p>Designed in Michigan</p>
-          <p className="md:ml-auto">
+          <p>طراحی شده برای فروشگاه بازی</p>
+          <p className="md:mr-auto">
             <a className="text-black dark:text-white" href="https://payloadcms.com">
-              Crafted by Payload
+              قدرت گرفته از Payload
             </a>
           </p>
         </div>

@@ -4,6 +4,7 @@ import { contactFormData } from './contact-form'
 import { contactPageData } from './contact-page'
 import { productHatData } from './product-hat'
 import { productTshirtData, productTshirtVariant } from './product-tshirt'
+import { ps5GameData } from './ps5-games-data'
 import { homePageData } from './home'
 import { imageHatData } from './image-hat'
 import { imageTshirtBlackData } from './image-tshirt-black'
@@ -236,6 +237,115 @@ export const seed = async ({
   )
 
   payload.logger.info(`— Seeding products...`)
+
+  try {
+    payload.logger.info(`— Seeding PS5 games...`)
+
+    const capacityVariantType = await payload.create({
+      collection: 'variantTypes',
+      data: {
+        name: 'capacity',
+        label: 'ظرفیت',
+      },
+    })
+
+    const cap1 = await payload.create({
+      collection: 'variantOptions',
+      data: {
+        value: 'capacity1',
+        label: 'ظرفیت ۱ (آفلاین)',
+        variantType: capacityVariantType.id,
+      },
+    })
+    const cap2 = await payload.create({
+      collection: 'variantOptions',
+      data: {
+        value: 'capacity2',
+        label: 'ظرفیت ۲ (کامل)',
+        variantType: capacityVariantType.id,
+      },
+    })
+    const cap3 = await payload.create({
+      collection: 'variantOptions',
+      data: {
+        value: 'capacity3',
+        label: 'ظرفیت ۳ (آنلاین)',
+        variantType: capacityVariantType.id,
+      },
+    })
+
+    const ps5Category = await payload.create({
+      collection: 'categories',
+      data: {
+        title: 'بازی‌های PS5',
+        slug: 'ps5-games',
+      },
+    })
+
+    const ps5Games = [
+      {
+        title: 'God of War Ragnarök',
+        slug: 'god-of-war-ragnarok',
+        description: 'ادامه‌ی ماجراجویی‌های کریتوس و آترئوس در نه قلمرو نوردیک.',
+      },
+      {
+        title: 'Spider-Man 2',
+        slug: 'spider-man-2',
+        description: 'مردان عنکبوتی، پیتر پارکر و مایلز مورالز، در نبردی تازه علیه ونوم.',
+      },
+      {
+        title: 'Elden Ring',
+        slug: 'elden-ring',
+        description: 'یک بازی اکشن نقش‌آفرینی حماسی در دنیایی وسیع و فانتزی.',
+      },
+    ]
+
+    for (const game of ps5Games) {
+      const product = await payload.create({
+        collection: 'products',
+        data: ps5GameData({
+          ...game,
+          galleryImage: imageHero,
+          categories: [ps5Category],
+          variantTypes: [capacityVariantType],
+        }),
+      })
+
+      // Create variants for each capacity
+      await payload.create({
+        collection: 'variants',
+        data: {
+          product: product.id,
+          variantOptions: [cap1.id],
+          priceInUSD: 1500,
+          inventory: 10,
+          _status: 'published',
+        },
+      })
+      await payload.create({
+        collection: 'variants',
+        data: {
+          product: product.id,
+          variantOptions: [cap2.id],
+          priceInUSD: 4500,
+          inventory: 5,
+          _status: 'published',
+        },
+      })
+      await payload.create({
+        collection: 'variants',
+        data: {
+          product: product.id,
+          variantOptions: [cap3.id],
+          priceInUSD: 2500,
+          inventory: 8,
+          _status: 'published',
+        },
+      })
+    }
+  } catch (err) {
+    payload.logger.error(`Error seeding PS5 games: ${err}`)
+  }
 
   const productHat = await payload.create({
     collection: 'products',
